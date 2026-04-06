@@ -11,7 +11,6 @@ export default function App() {
 
   const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY
 
-  // Helper to fetch weather data
   const fetchWeather = async (zipCode) => {
     setLoading(true)
     setError(null)
@@ -35,22 +34,30 @@ export default function App() {
     }
   }
 
-  // Fetch weather when ZIP changes
   useEffect(() => {
     if (zip) fetchWeather(zip)
   }, [zip, unit])
+
+  // =====================
+  // Conditional Rendering
+  // =====================
+  let content
+  if (!zip) {
+    content = <p className="text-gray-500">No data yet. Enter a ZIP code above.</p>
+  } else if (loading) {
+    content = <p>Loading weather...</p>
+  } else if (error) {
+    content = <p className="text-red-500">Error: {error}</p>
+  } else if (weather) {
+    content = <DisplayWeather weather={weather} unit={unit} />
+  }
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-6 p-4">
       <h1 className="text-3xl font-bold">🌤️ Weather App</h1>
       <ZipForm zip={zip} setZip={setZip} unit={unit} setUnit={setUnit} />
-
-      {/* Debug display */}
       <p className="text-sm text-gray-500">Current ZIP: {zip || 'None'}</p>
-
-      {loading && <p>Loading weather...</p>}
-      {error && <p className="text-red-500">Error: {error}</p>}
-      {weather && <DisplayWeather weather={weather} unit={unit} />}
+      {content}
     </div>
   )
 }
