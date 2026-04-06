@@ -6,13 +6,10 @@ export default function ZipForm({ zip, setZip, unit, setUnit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-
-    // ✅ Validation (5 digit ZIP)
     if (!/^\d{5}$/.test(input)) {
       setError('ZIP code must be exactly 5 digits')
       return
     }
-
     setError('')
     setZip(input)
   }
@@ -26,8 +23,6 @@ export default function ZipForm({ zip, setZip, unit, setUnit }) {
         placeholder="Enter ZIP code"
         className="border px-3 py-2 rounded"
       />
-
-      {/* Unit Toggle */}
       <select
         value={unit}
         onChange={(e) => setUnit(e.target.value)}
@@ -36,11 +31,7 @@ export default function ZipForm({ zip, setZip, unit, setUnit }) {
         <option value="imperial">Imperial (°F)</option>
         <option value="metric">Metric (°C)</option>
       </select>
-
-      <button className="bg-blue-500 text-white px-4 py-2 rounded">
-        Get Weather
-      </button>
-
+      <button className="bg-blue-500 text-white px-4 py-2 rounded">Get Weather</button>
       {error && <p className="text-red-500 text-sm">{error}</p>}
     </form>
   )
