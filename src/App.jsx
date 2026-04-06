@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import ZipForm from './components/ZipForm'
 import DisplayWeather from './components/DisplayWeather'
+import './App.css'
 
 export default function App() {
   const [zip, setZip] = useState('')
