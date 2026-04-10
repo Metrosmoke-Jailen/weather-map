@@ -1,54 +1,127 @@
+/* 🌍 Base */
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f0f4f8;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-input, select, button {
-  font-family: inherit;
+/* 🧊 Main Layout */
+.app-container {
+  text-align: center;
+  transition: background 0.5s ease, color 0.5s ease;
 }
 
-button {
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+/* 🏷️ Title */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
 }
 
-button:hover {
-  background-color: #2563eb; /* Tailwind blue-600 */
+/* 🧾 Section spacing */
+section {
+  margin-top: 20px;
 }
 
-.border {
-  border: 1px solid #ddd;
+/* 🧊 Card */
+.card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 350px;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.rounded {
-  border-radius: 0.5rem;
+/* 🌤️ Weather Display */
+.weather-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-.shadow-md {
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+/* 🌡️ Temperature */
+.weather-temp {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.text-center {
+/* 📍 Location / City */
+.weather-location {
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* 🌥️ Description */
+.weather-desc {
+  font-size: 16px;
+  opacity: 0.75;
+  text-transform: capitalize;
+}
+
+/* 📊 Extra details */
+.weather-details {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* 📅 Forecast Section */
+.forecast-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* 📦 Forecast container */
+.forecast-container {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+/* 🧊 Forecast item */
+.forecast-item {
+  min-width: 85px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.25);
   text-align: center;
 }
 
-.bg-gray-100 {
-  background-color: #f3f4f6;
+/* ⏰ Time */
+.forecast-time {
+  font-size: 13px;
+  opacity: 0.7;
 }
 
-.bg-gray-300 {
-  background-color: #d1d5db;
+/* 🌡️ Temp */
+.forecast-temp {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
 }
 
-.bg-blue-400 {
-  background-color: #60a5fa;
+/* ❌ Error text */
+.error-text {
+  color: #ff6b6b;
+  font-weight: 500;
+  margin-top: 10px;
 }
 
-.bg-yellow-300 {
-  background-color: #fde68a;
+/* ⏳ Loading */
+.loading-text {
+  font-size: 16px;
+  opacity: 0.7;
 }
 
-.bg-white {
-  background-color: #ffffff;
+/* 🌙 Empty state */
+.empty-text {
+  font-size: 16px;
+  opacity: 0.6;
 }
